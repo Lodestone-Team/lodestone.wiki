@@ -1,12 +1,11 @@
-# Known Issues
-
 Lodestone is still in early development and there are some known issues that are being worked on.
 
 - "Mixed content"/"Insecure Content" needs to be allowed if using dashboard in a browser. [(details)](#mixed-content)
+- Ports must be opened manually for remote access [(details)](#opening-port)
 - Safari is completely unsupported as it doesn't support [certain regular expression](https://caniuse.com/js-regexp-lookbehind)
 - Cosmetic issues on Firefox
-- Ports must be opened manually for remote access [(details)](#opening-port)
 
+# Networking
 
 ## Mixed Content
 As we do not automatically setup a TLS/SSL certificate, some browsers may report the connection as "Mixed Content" or "Insecure Content". To fix this, you will need to add an exception in your browser settings.
