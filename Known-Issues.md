@@ -1,6 +1,23 @@
+# Known Issues
+
 Lodestone is still in early development and there are some known issues that are being worked on.
 
-- "Mixed content"/"Insecure Content" needs to be allowed if using dashboard in a browser
-- Safari is completely unsupported as it doesn't support [certain regular expression](https://caniuse.com/js-regexp-lookbehind).
+- "Mixed content"/"Insecure Content" needs to be allowed if using dashboard in a browser. [(details)](#mixed-content)
+- Safari is completely unsupported as it doesn't support [certain regular expression](https://caniuse.com/js-regexp-lookbehind)
 - Cosmetic issues on Firefox
-- Cosmetic issues on Mobile
+- Ports must be opened manually for remote access
+
+
+## Mixed Content
+
+As we do not automatically setup a TLS/SSL certificate, some browsers may report the connection as "Mixed Content" or "Insecure Content". To fix this, you will need to add an exception in your browser settings.
+
+See [this page](https://experienceleague.adobe.com/docs/target/using/experiences/vec/troubleshoot-composer/mixed-content.html?lang=en) for more information on how to do this.
+
+## Opening Port
+
+In order for remote access to function, ports must be opened manually.
+
+This can be done automatically using the UPnP protocol in the dashboard under settings, but is not guaranteed to work.
+
+See [this page](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide/) for more information on how to open ports manually
