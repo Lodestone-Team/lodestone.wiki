@@ -4,6 +4,8 @@ Lodestone is still in early development and there are some known issues that are
 - Ports must be opened manually for remote access [(details)](#opening-port)
 - Safari is completely unsupported as it doesn't support [certain regular expression](https://caniuse.com/js-regexp-lookbehind)
 - Cosmetic issues on Firefox
+  - Scrollbar styling is not consistent
+  - Mobile layout is shown all the time https://github.com/Lodestone-Team/lodestone/issues/66
 
 # Network Errors
 
