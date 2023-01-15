@@ -5,7 +5,7 @@ Lodestone is still in early development and there are some known issues that are
 - Safari is completely unsupported as it doesn't support [certain regular expression](https://caniuse.com/js-regexp-lookbehind)
 - Cosmetic issues on Firefox
   - Scrollbar styling is not consistent
-  - Mobile layout is shown all the time https://github.com/Lodestone-Team/lodestone/issues/66
+  - Mobile layout is shown all the time ([resolved in Firefox version 110](https://caniuse.com/?search=container%20queries))
 
 # Network Errors
 
