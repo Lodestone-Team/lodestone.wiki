@@ -17,13 +17,13 @@ Lodestone also have a unique set of features that makes it easy to use for a nov
 - Real-time notification
 - Remote file explorer
 
-# Q: Is Lodestone safe?
+# Is Lodestone safe?
 
 Safety is our top priority. Since Lodestone is self-hosted, you have full control of your data at all times. Lodestone account credentials are hashed and stored securely and locally.
 
 Since we are open-source, you can always check the code and compile it from source if you would like.
 
-# Q: Can I use Lodestone in my project?
+# Can I use Lodestone in my project?
 
 As long as your project license is compatible with APGL (this usually means your project has to be open source too), and you attribute us, you are good to go!
 
