@@ -1,3 +1,11 @@
+# Where does Lodestone store its data?
+
+Lodestone checks for the existence of an environmental variable `LODESTONE_PATH` upon startup. If said env var exists it will use that path. If not, it will default to your home directory.
+
+On *nix: `~/.lodestone`
+
+On Windows: `%userprofile%/.lodestone`
+
 # How do I change where Lodestone stores all its data?
 
 Lodestone checks for the existence of an environmental variable `LODESTONE_PATH` upon startup. If said env var is found it will create that directory and use that as the storage location. If the env var is not found it will default to `.lodestone` directory under the user's home directory.
