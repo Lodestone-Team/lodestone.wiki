@@ -12,7 +12,7 @@ $ docker run -d \
     --restart unless-stopped \
     -p 16662:16662 \
     -v lodestone:/root/.lodestone \
-    ghcr.io/Lodestone-Team/lodestone_core
+    ghcr.io/lodestone-team/lodestone_core
 ```
 
 # Building Your Own Image
