@@ -31,8 +31,8 @@ If you would like a different license please raise an issue or contact us on Dis
 
 # What is Lodestone Core? How is it different from Lodestone
 
-Lodestone Core is the "backend" of Lodestone that takes in requests from the dashboard and forwards them to the server executable. It also manages files, backups, user accounts & permissions, and more. Lodestone Core can be run independently if you don't need a UI.
+Lodestone Core is the "backend" of Lodestone that takes in requests from the dashboard and forwards them to the server executable. It also manages files, backups, user accounts & permissions, and more. Lodestone Core can be installed and run via [Lodestone CLI](https://github.com/Lodestone-Team/lodestone_cli)
 
-Lodestone is comprised of Lodestone Core and a dashboard with which the user interacts.
+Lodestone Desktop is comprised of Lodestone Core and a dashboard with which the user interacts.
 
 For more specific questions regarding the usage of Lodestone please visit [How Tos](https://github.com/Lodestone-Team/lodestone/wiki/How-Tos)
