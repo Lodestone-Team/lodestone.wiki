@@ -8,5 +8,5 @@ Lodestone Core does not have the ability to update itself, which means you will 
 ## What OSs are supported?
 Lodestone CLI is available for Windows, Linux and macOS.
 
-## How to install Lodestone Launcher?
+## How to install Lodestone CLI?
 Lodestone CLI is a standalone binary, which means you can just download it and run it.
