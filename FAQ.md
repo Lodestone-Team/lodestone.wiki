@@ -23,6 +23,18 @@ Safety is our top priority. Since Lodestone is self-hosted, you have full contro
 
 Since we are open-source, you can always check the code and compile it from source if you would like.
 
+# Why do I need to enable mixed/insecure content and disable HTTPS? Is this safe?
+
+_You don't need to do this if you are accessing Lodestone Core via `localhost`_
+
+Since your connection to our web app (https://www.lodestone.cc/) is via HTTPS, your browser will not allow the website to connect to a non-HTTPS web server, which is what Lodestone Core is. There is very little risk in doing so, as someone would have to perform a man-in-the-middle attack on your local network to be able to intercept the connection between the web app and Lodestone Core.
+
+To mitigate this, you can either
+- run lodestone Core locally and connect to it via localhost
+- run lodestone Core on a server with a valid SSL certificate and connect to it via HTTPS
+- use a tunneling service such as ngrok or playit.gg to create a secure tunnel to your lodestone Core instance
+
+
 # Can I use Lodestone in my project?
 
 As long as your project license is compatible with APGL (this usually means your project has to be open source too), and you attribute us, you are good to go!
