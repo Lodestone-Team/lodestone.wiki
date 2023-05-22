@@ -21,3 +21,7 @@ If you wish to build your own image, the default `Dockerfile` should suffice.
 ```
 $ docker build -t lodestone_core:latest .
 ```
+
+# Setup key
+
+On first-time setup, Lodestone Core will print a setup key to stdout, which you will need when connecting to it the first time in the web dashboard. Make sure you can see the output of your docker container.
