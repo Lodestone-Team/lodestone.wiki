@@ -45,8 +45,7 @@ Create an instance with `prelaunch.ts` at the root of the instance.
 
 This macro will be executed before the instance is launched.
 
-![macro_tutorial_1](https://github.com/Lodestone-Team/lodestone/assets/47200772/a45613e2-a673-44ee-9376-5db676df5aba)
-
+![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/f1ae0a72-6f81-4d81-8ff2-05d90de5b2e9)
 
 paste in the following code:
 
@@ -114,7 +113,13 @@ while (true) {
 }
 ```
 
-Seems simple enough, let's try it out.
+a quick rundown of what's going on:
+
+- We get the instance path of the instance we are running in
+- In each iteration of the loop, we check if the instance is stopped, if it is, we exit the macro
+- We then copy the world folder to a backup folder
+
+Seems simple enough, let's try it out by starting the instance.
 
 ![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/f2162df5-8c62-471b-92ba-440e70a01f99)
 
