@@ -30,8 +30,40 @@ Note that this is not strictly necessary, but will provide you with a better dev
 2. Download [Lodestone CLI](https://github.com/Lodestone-Team/lodestone_cli).
 
 List out all the versions with 
-```lodestone_cli --list-verions`, and install the latest with `lodestone
+```bash
+lodestone_cli --list-verions
+```
+and install the latest with 
+
+```bash
+lodestone_cli -v [YOUR VERSION HERE]
+```
 
 ## via `prelaunch.ts`
 
+Create an instance with prelaunch.ts at the root of the instance.
 
+![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/f1ae0a72-6f81-4d81-8ff2-05d90de5b2e9)
+
+paste in the following code:
+
+```ts
+import { instanceUUID } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/prelude/prelude.ts";
+
+import { emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/events/events.ts";
+
+console.log("Start macro");
+
+emitConsoleOut("Hello world!", "", instanceUUID()!);
+
+console.log("End macro");
+```
+
+Start the instance, you should see "Hello World!" being printed in the console.
+
+![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/8a422b62-1eb4-4dfa-9f78-5cfe0886b61d)
+
+
+If you inspect the terminal Lodestone CLI is running, you should see "Start macro" and "End macro" in between the other logs
+
+![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/07b135b2-b919-4d78-ad19-2fac29d52761)
