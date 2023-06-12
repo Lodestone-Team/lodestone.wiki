@@ -4,7 +4,7 @@ Last updated for: v0.5.0-beta.1
 
 # What is a macro?
 
-A macro is a JavaScript or TypeScript module that can be run by Lodestone Core dynamically.
+A macro is a JavaScript or TypeScript module that can be run by Lodestone Core dynamically. A macro is a javascript or typescript module that can be run by Lodestone Core. In other words, a macro is a plugin for Lodestone. (We don't use the word plugin because it's used in the context of Minecraft)
 
 # What is a task?
 
@@ -17,7 +17,7 @@ Task = a process
 
 # Why?
 
-The macro system allows you to extend the functionality of Lodestone at runtime. It's a very powerful plugin system for Lodestone.
+The macro system allows you to extend the functionality of Lodestone. You can write a macro that does anything from backing up your world to automatically restarting your instance to a discord bot that allows you to control your instance.
 
 # Getting started with writing your first task.
 
@@ -113,7 +113,7 @@ while (true) {
 }
 ```
 
-a quick rundown of what's going on:
+A quick rundown of what's going on:
 
 - We get the instance path of the instance we are running in
 - In each iteration of the loop, we check if the instance is stopped, if it is, we exit the macro
