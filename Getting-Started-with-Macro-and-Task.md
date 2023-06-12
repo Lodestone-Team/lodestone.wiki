@@ -4,7 +4,7 @@ Last updated for: v0.5.0-beta.1
 
 # What is a macro?
 
-A macro is a JavaScript or TypeScript module that can be run by Lodestone Core dynamically. A macro is a javascript or typescript module that can be run by Lodestone Core. In other words, a macro is a plugin for Lodestone. (We don't use the word plugin because it's used in the context of Minecraft)
+A macro is a JavaScript or TypeScript module that can be run by Lodestone Core dynamically. In other words, a macro is a plugin for Lodestone. (We don't use the word plugin because it's used in the context of Minecraft)
 
 # What is a task?
 
