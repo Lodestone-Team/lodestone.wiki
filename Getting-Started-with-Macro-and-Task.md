@@ -13,6 +13,7 @@ A task is a running instance of a macro.
 In simpler terms:
 
 Macro = an executable
+
 Task = a process
 
 # Why?
