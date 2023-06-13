@@ -46,7 +46,8 @@ Create an instance with `prelaunch.ts` at the root of the instance.
 
 This macro will be executed before the instance is launched.
 
-![macro_tutorial_1](https://github.com/Lodestone-Team/lodestone/assets/47200772/59ea7667-6851-4bca-bb4d-62a7ee26a90c)
+
+![macro_tutorial_1](https://github.com/Lodestone-Team/lodestone/assets/47200772/738b6790-005b-4a72-93b7-7b79110f5819)
 
 
 Paste in the following code:
