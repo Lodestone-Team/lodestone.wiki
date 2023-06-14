@@ -184,4 +184,51 @@ If you check your instance console, you should see the macro printing out the in
 
 ![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/ca07fba2-ad45-4b8b-802b-67d4e9d96afb)
 
-You can imagine the possibilities of what you can do with this. For example, you can write a macro that is also a discord bot that notifies you when your instance is stopped, or to react to a player joining your server and send them a welcome message.
+You can imagine the possibilities of what you can do with this. For example, you can write a macro that is also a discord bot that notifies you when your instance is stopped, to a macro that automatically stops your instance when there is no activity, etc.
+
+Checkout more examples [here](https://github.com/Lodestone-Team/lodestone-macro-lib/tree/main/examples)
+
+# Technical details
+
+## Performance
+
+A task has no performance impact on the instance*, as it is executed in a separate thread. However, it is recommended to not run too many tasks at once, as it can cause the instance to become unresponsive on the dashboard. See more in the [Deadlocks](#Deadlocks) section.
+
+\* If you run a high frequency loop that spams the stdin or rcon of the instance, it can cause the instance to lag.
+
+## Advantages
+
+- Macros are easy to write. If you are making something simple, there is no need to fuss about with modding or plugins APIs.
+
+- Macros are easy to distribute. You can share your macro with others by simply sharing the macro file, or use HTTP import to import the macro from a URL.
+
+- Macros are flexible and powerful. You can do almost anything with macros, from coding simple mini-games, to a ChatGPT powered chatbot.
+
+## Limitations
+
+- Macros are not as powerful as proper plugins. Since macro runs on top of the instance, it cannot do things that requires access to the instance internals, such as modifying world generation, modifying the server tick loop, etc.
+
+- Macros do not have a stable API (yet). The API is still in development, and may change in the future. However, we will try to keep the API as stable as possible.
+
+## Some pitfalls
+
+### Deadlocks
+
+In Rust, every instance sits behind a mutex. This means that only one thread can access the instance at a time. If you have a macro that is constantly accessing an instance's resources, or if you are not careful with your `ops` call, it can cause the instance to become unresponsive on the dashboard.
+
+For example, something like this:
+
+```ts
+import { getInstanceState } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance_control.ts";
+
+while (true) {
+    await getInstanceState();
+}
+```
+
+will *probably* interfere with the instance's ability to respond to the dashboard. Since each time `getInstanceState` is called, it will try to acquire the instance mutex, which will block another caller, say the HTTP handler, from acquiring the mutex.
+
+(I say probably since anything in Deno *should* run slower than Rust, so it might not be able to acquire the mutex fast enough to cause a noticeable impact.)
+
+Deadlocks can be nasty to debug and hard to reproduce, sometimes you will need an understanding of the instance's implementation for debugging. 
+
