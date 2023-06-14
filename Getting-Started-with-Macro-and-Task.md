@@ -4,7 +4,7 @@ Last updated for: v0.5.0-beta.1
 
 # What is a macro?
 
-A macro is a JavaScript or TypeScript module that can be run by Lodestone Core dynamically. In other words, a macro is a plugin for Lodestone. (We don't use the word plugin because it's used in the context of Minecraft)
+A macro is a TypeScript module that can be run by Lodestone Core dynamically. In other words, a macro is a plugin for Lodestone. (We don't use the word plugin because it's used in the context of Minecraft)
 
 # What is a task?
 
@@ -37,7 +37,7 @@ lodestone_cli --list-verions
 and install the latest version with 
 
 ```bash
-lodestone_cli -v [YOUR VERSION HERE]
+lodestone_cli -v v0.5.0-beta.1
 ```
 
 ## Writing your first `prelaunch.ts`
@@ -52,13 +52,12 @@ This macro will be executed before the instance is launched.
 Paste in the following code:
 
 ```ts
-import { instanceUUID } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/prelude/prelude.ts";
 
 import { emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/events/events.ts";
 
 console.log("Start macro");
 
-emitConsoleOut("Hello world!", "", instanceUUID()!);
+emitConsoleOut("Hello world!");
 
 console.log("End macro");
 ```
@@ -74,32 +73,30 @@ If you inspect the terminal Lodestone CLI is running in, you should see "Start m
 
 ## Dissecting what's going on
 
-- We first imported some *low-level* typescript APIs that allow us to interact with Lodestone. (A more comprehensive library/sdk is being worked on)
-- We use the Deno built in `console.log` function to print something to the stdout of the *program*, which is why we don't see them in our instance console
-- Each task is executed under the context of an instance, which is identified by the `instanceUUID()` function
-- With the instanceUUID, we emitted an event on behave of the instance, which acts as if the instance had a new console output (⚠️ it's not idiomatic to emit event on behave of the instance, but it's a good way to get started)
+- We first imported a library via a URL. This is a feature of Deno, which allows you to import modules from anywhere on the internet. In this case, we are importing a library that allows us to interact with Lodestone
+- We use the Deno built in `console.log` function to print something to the stdout of the *program*, which is different from the instance's console
+- Each task is executed under the context of an instance, so we emitted an event on behalf of the instance, which acts as if the instance had a new console output (⚠️ it's not always recommended to emit console output in a macro, as it can be confusing to the user)
 
-## Writing a backup script
+## A more complex macro : automatic backups
 
 One of a commonly requested feature is to have automatic backups. Let's write a macro that does that.
 
 ```ts
-import { detach, instanceUUID, getInstanceState, getInstancePath } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/prelude/prelude.ts";
 import { format } from "https://deno.land/std@0.177.1/datetime/format.ts";
 import { copy } from "https://deno.land/std@0.191.0/fs/copy.ts";
 import { sleep } from "https://deno.land/x/sleep/mod.ts";
-import { emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/events/events.ts";
+import { detach, emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { getInstancePath, getInstanceState } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance_control.ts";
 
 const delaySec = 60 * 60;
 
-const uuid = instanceUUID()!;
-const instancePath = await getInstancePath(uuid);
+const instancePath = await getInstancePath();
 const backupFolder = `${instancePath}/backups`;
 
 while (true) {
-    emitConsoleOut("[Backup Macro] Backing up world...", "", uuid);
-    if (await getInstanceState(instanceUUID()!) == "Stopped") {
-        emitConsoleOut("[Backup Macro] Instance stopped, exiting...", "", uuid);
+    emitConsoleOut("[Backup Macro] Backing up world...");
+    if (await getInstanceState() == "Stopped") {
+        emitConsoleOut("[Backup Macro] Instance stopped, exiting...");
         break;
     }
 
@@ -132,24 +129,23 @@ It shouldn't be a surprise, since we are running an infinite loop in the prelaun
 But what if we wish to run a macro that runs forever? We can use the `detach` function to detach the macro from the instance.
 
 ```ts
-import { detach, instanceUUID, getInstanceState, getInstancePath } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/prelude/prelude.ts";
 import { format } from "https://deno.land/std@0.177.1/datetime/format.ts";
 import { copy } from "https://deno.land/std@0.191.0/fs/copy.ts";
 import { sleep } from "https://deno.land/x/sleep/mod.ts";
-import { emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/events/events.ts";
+import { detach, emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { getInstancePath, getInstanceState } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance_control.ts";
 
 const delaySec = 60 * 60;
 
-const uuid = instanceUUID()!;
-const instancePath = await getInstancePath(uuid);
+const instancePath = await getInstancePath();
 const backupFolder = `${instancePath}/backups`;
 
 detach();
 
 while (true) {
-    emitConsoleOut("[Backup Macro] Backing up world...", "", uuid);
-    if (await getInstanceState(instanceUUID()!) == "Stopped") {
-        emitConsoleOut("[Backup Macro] Instance stopped, exiting...", "", uuid);
+    emitConsoleOut("[Backup Macro] Backing up world...");
+    if (await getInstanceState() == "Stopped") {
+        emitConsoleOut("[Backup Macro] Instance stopped, exiting...");
         break;
     }
 
@@ -165,6 +161,27 @@ while (true) {
 }
 ```
 
-We should see the instance starting up successfully now, and we should see a backup folder with our backups being created in the instance folder.
+We should see the instance starting up successfully now, we should also see a backup folder with our backups being created in the instance folder.
 
 ![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/6c7d8a62-e951-47cb-a0ed-bba6baa0fb84)
+
+## React to events
+
+In the previous example, we manually polled the instance state to check if the instance is stopped. We can also react to events emitted by the instance.
+
+```ts
+import { detach, nextInstanceStateChange, emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+
+detach();
+
+while (true) {
+    const state = await nextInstanceStateChange();
+    emitConsoleOut(`[Test Macro] Instance state changed to ${state}`);
+}
+```
+
+If you check your instance console, you should see the macro printing out the instance state whenever it changes.
+
+![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/ca07fba2-ad45-4b8b-802b-67d4e9d96afb)
+
+You can imagine the possibilities of what you can do with this. For example, you can write a macro that is also a discord bot that notifies you when your instance is stopped, or to react to a player joining your server and send them a welcome message.
