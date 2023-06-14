@@ -46,14 +46,14 @@ Create an instance with `prelaunch.ts` at the root of the instance.
 
 This macro will be executed before the instance is launched.
 
-![macro_tutorial_1](https://github.com/Lodestone-Team/lodestone/assets/47200772/59ea7667-6851-4bca-bb4d-62a7ee26a90c)
+
+![macro_tutorial_1](https://github.com/Lodestone-Team/lodestone/assets/47200772/738b6790-005b-4a72-93b7-7b79110f5819)
 
 
 Paste in the following code:
 
 ```ts
-
-import { emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone_core/dev/src/deno_ops/events/events.ts";
+import { emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
 
 console.log("Start macro");
 
@@ -161,7 +161,7 @@ while (true) {
 }
 ```
 
-We should see the instance starting up successfully now, we should also see a backup folder with our backups being created in the instance folder.
+We should see the instance starting up successfully now, and we should see a backup folder with our backups being created in the instance folder.
 
 ![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/6c7d8a62-e951-47cb-a0ed-bba6baa0fb84)
 
