@@ -1,6 +1,16 @@
-⚠️ The macro system is in **beta**, expect frequent and breaking changes!
+⚠️ **WARNING**: The macro system is in **beta**, so
 
-Last updated for: v0.5.0-beta.1
+- The API is not stable
+- Breaking changes can be made at any time without warning
+- The documentation is not complete
+- The macro system is not fully tested
+
+Last updated for: v0.5.0-beta.2
+
+# Prerequisites
+- Intermediate TypeScript knowledge (async/await, OOP, etc)
+- Familiarity with Deno
+- Familiarity with Lodestone on a user level
 
 # What is a macro?
 
@@ -16,6 +26,19 @@ Macro = an executable
 
 Task = a process
 
+## A task can:
+- Be started and stopped at will
+- Access internal states of Lodestone, such as
+    - The state of any instance
+    - Read the console output of any instance
+- Change internal states of Lodestone, such as
+    - Start and stop any instance
+    - Send commands to any instance
+- Listen to real-time events
+    - Instance state changes
+    - Console output of any instance
+- Do anything a normal Deno program can do
+
 # Why?
 
 The macro system allows you to extend the functionality of Lodestone. You can write a macro that does anything from backing up your world to automatically restarting your instance to a discord bot that allows you to control your instance.
@@ -30,14 +53,11 @@ Note that this is not strictly necessary, but will provide you with a better dev
 
 2. Download [Lodestone CLI](https://github.com/Lodestone-Team/lodestone_cli).
 
-List out all the versions with 
-```bash
-lodestone_cli --list-verions
-```
-and install the latest version with 
+
+Install the latest version beta with 
 
 ```bash
-lodestone_cli -v v0.5.0-beta.1
+lodestone_cli -v v0.5.0-beta.2
 ```
 
 ## Writing your first `prelaunch.ts`
@@ -53,11 +73,16 @@ This macro will be executed before the instance is launched.
 Paste in the following code:
 
 ```ts
-import { emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { Instance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
+
+const current = await Instance.current()
+
+const eventStream = new EventStream(current.getUUID(), await current.name());
 
 console.log("Start macro");
 
-emitConsoleOut("Hello world!");
+eventStream.emitConsoleOut("Hello world!");
 
 console.log("End macro");
 ```
@@ -75,7 +100,9 @@ If you inspect the terminal Lodestone CLI is running in, you should see "Start m
 
 - We first imported a library via a URL. This is a feature of Deno, which allows you to import modules from anywhere on the internet. In this case, we are importing a library that allows us to interact with Lodestone
 - We use the Deno built in `console.log` function to print something to the stdout of the *program*, which is different from the instance's console
-- Each task is executed under the context of an instance, so we emitted an event on behalf of the instance, which acts as if the instance had a new console output (⚠️ it's not always recommended to emit console output in a macro, as it can be confusing to the user)
+- Each task is executed under the context of an instance, so we can get a handle to the instance the task is running in with `Instance.current()`
+- We then get the instance's UUID and name, and create an `EventStream` with it. This allows us to interact with Lodestone's event system
+- We then use the `EventStream` to emit a console output event, which will be printed in the instance's console
 
 ## A more complex macro : automatic backups
 
@@ -84,19 +111,29 @@ One of a commonly requested feature is to have automatic backups. Let's write a 
 ```ts
 import { format } from "https://deno.land/std@0.177.1/datetime/format.ts";
 import { copy } from "https://deno.land/std@0.191.0/fs/copy.ts";
-import { sleep } from "https://deno.land/x/sleep/mod.ts";
-import { detach, emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
-import { getInstancePath, getInstanceState } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance_control.ts";
+import { sleep } from "https://deno.land/x/sleep@v1.2.1/mod.ts";
+import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { lodestoneVersion } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/prelude.ts";
+import { MinecraftJavaInstance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
+
+if (lodestoneVersion() !== "0.5.0-beta.2") {
+    throw new Error("This macro requires lodestone version 0.5.0-beta.2");
+}
+
+const currentInstance = await MinecraftJavaInstance.current();
+
+const eventStream = new EventStream(currentInstance.getUUID(), await currentInstance.name());
+
+const backupFolderRelative = "backups";
 
 const delaySec = 60 * 60;
 
-const instancePath = await getInstancePath();
-const backupFolder = `${instancePath}/backups`;
-
+const instancePath = await currentInstance.path();
+const backupFolder = `${instancePath}/${backupFolderRelative}`;
 while (true) {
-    emitConsoleOut("[Backup Macro] Backing up world...");
-    if (await getInstanceState() == "Stopped") {
-        emitConsoleOut("[Backup Macro] Instance stopped, exiting...");
+    eventStream.emitConsoleOut("[Backup Macro] Backing up world...");
+    if (await currentInstance.state() == "Stopped") {
+        eventStream.emitConsoleOut("[Backup Macro] Instance stopped, exiting...");
         break;
     }
 
@@ -110,11 +147,13 @@ while (true) {
 
     await sleep(delaySec);
 }
+
 ```
 
 A quick rundown of what's going on:
 
-- We get the instance path of the instance we are running in
+- We first get a handle to the instance the task is running in
+- We get the instance path of said instance
 - In each iteration of the loop, we check if the instance is stopped, if it is, we exit the macro
 - We then copy the world folder to a backup folder
 
@@ -126,26 +165,35 @@ Hmm, it looks like our instance hanged while starting up.
 
 It shouldn't be a surprise, since we are running an infinite loop in the prelaunch macro. The instance will not be able to start up until the macro is finished.
 
-But what if we wish to run a macro that runs forever? We can use the `detach` function to detach the macro from the instance.
+But what if we wish to run a macro that runs forever? We can use the `EventStream.emitDetach();` to detach the macro from the instance.
 
 ```ts
 import { format } from "https://deno.land/std@0.177.1/datetime/format.ts";
 import { copy } from "https://deno.land/std@0.191.0/fs/copy.ts";
-import { sleep } from "https://deno.land/x/sleep/mod.ts";
-import { detach, emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
-import { getInstancePath, getInstanceState } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance_control.ts";
+import { sleep } from "https://deno.land/x/sleep@v1.2.1/mod.ts";
+import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { lodestoneVersion } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/prelude.ts";
+import { MinecraftJavaInstance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
+
+if (lodestoneVersion() !== "0.5.0-beta.2") {
+    throw new Error("This macro requires lodestone version 0.5.0-beta.2");
+}
+
+const currentInstance = await MinecraftJavaInstance.current();
+
+const eventStream = new EventStream(currentInstance.getUUID(), await currentInstance.name());
+
+const backupFolderRelative = "backups";
 
 const delaySec = 60 * 60;
 
-const instancePath = await getInstancePath();
-const backupFolder = `${instancePath}/backups`;
-
-detach();
-
+const instancePath = await currentInstance.path();
+const backupFolder = `${instancePath}/${backupFolderRelative}`;
+EventStream.emitDetach();
 while (true) {
-    emitConsoleOut("[Backup Macro] Backing up world...");
-    if (await getInstanceState() == "Stopped") {
-        emitConsoleOut("[Backup Macro] Instance stopped, exiting...");
+    eventStream.emitConsoleOut("[Backup Macro] Backing up world...");
+    if (await currentInstance.state() == "Stopped") {
+        eventStream.emitConsoleOut("[Backup Macro] Instance stopped, exiting...");
         break;
     }
 
@@ -170,13 +218,18 @@ We should see the instance starting up successfully now, and we should see a bac
 In the previous example, we manually polled the instance state to check if the instance is stopped. We can also react to events emitted by the instance.
 
 ```ts
-import { detach, nextInstanceStateChange, emitConsoleOut } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { Instance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
 
-detach();
+const current = await Instance.current()
+
+const eventStream = new EventStream(current.getUUID(), await current.name());
+
+EventStream.emitDetach();
 
 while (true) {
-    const state = await nextInstanceStateChange();
-    emitConsoleOut(`[Test Macro] Instance state changed to ${state}`);
+    const state = await eventStream.nextStateChange();
+    eventStream.emitConsoleOut(`State changed to ${state}`);
 }
 ```
 
@@ -219,10 +272,12 @@ In Rust, every instance sits behind a mutex. This means that only one thread can
 For example, something like this:
 
 ```ts
-import { getInstanceState } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance_control.ts";
+import { MinecraftJavaInstance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
+
+const instance = await MinecraftJavaInstance.current();
 
 while (true) {
-    await getInstanceState();
+    await instance.state();
 }
 ```
 
