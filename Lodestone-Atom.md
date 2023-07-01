@@ -45,7 +45,7 @@ and run it
 
 Since the architecture of Lodestone Atom is quite complicated, let's start with a example.
 
-In the instance creation screen, paste in the following url for Atom: https://raw.githubusercontent.com/Lodestone-Team/lodestone-atom-lib/main/examples/basic.ts![Alt text](image.png)
+In the instance creation screen, paste in the following url for Atom: https://raw.githubusercontent.com/Lodestone-Team/lodestone-atom-lib/main/examples/basic.ts
 
 Then click "Load Instance", and click through the rest of the creation process, the input fields don't matter.
 
