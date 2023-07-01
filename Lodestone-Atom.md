@@ -140,5 +140,5 @@ Note that we also write the config to a file, so that we can restore it later.
 
 The `restore` method is called when the Atom is restored from file system by Lodestone.
 
-Note the lack of state passed into the parameters, the implementation is responsible for restoring any state the Atom wishes to persist, explaining why we wrote the config to file in the `setup` method.
+Note the lack of state passed into the parameters, the implementation is responsible for restoring any state the Atom wishes to persist, this is why we wrote the config to file in the `setup` method.
 
