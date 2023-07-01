@@ -47,7 +47,7 @@ Since the architecture of Lodestone Atom is quite complicated, let's start with 
 
 In the instance creation screen, paste in the following url for Atom: https://raw.githubusercontent.com/Lodestone-Team/lodestone-atom-lib/main/examples/basic.ts
 
-Then click "Load Instance", and click through the rest of the creation process, the input fields don't matter.
+Then click "Load Instance", and click through the rest of the creation process, the setting fields don't matter
 
 You will notice that the instance won't show up in the instances list, this is because the Atom did not notify the frontend that it is created. We will cover how to do that in a later section.
 
