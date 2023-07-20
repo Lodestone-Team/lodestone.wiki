@@ -5,7 +5,7 @@
 - The documentation is not complete
 - The macro system is not fully tested
 
-Last updated for: v0.5.0-beta.2
+Last updated for: v0.5.0-beta.3
 
 # Prerequisites
 - Intermediate TypeScript knowledge (async/await, OOP, etc)
@@ -57,7 +57,7 @@ Note that this is not strictly necessary, but will provide you with a better dev
 Install the latest version beta with 
 
 ```bash
-lodestone_cli -v v0.5.0-beta.2
+lodestone_cli -v v0.5.0-beta.3
 ```
 
 ## Writing your first `prelaunch.ts`

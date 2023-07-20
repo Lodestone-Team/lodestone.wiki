@@ -5,7 +5,7 @@
 - The documentation is not complete
 - Code may have unintended side effects
 
-Last updated for: v0.5.0-beta.2
+Last updated for: v0.5.0-beta.3
 
 # Prerequisites
 
@@ -34,7 +34,7 @@ Throughout this guide, we will be using VSCode, but you can use any editor you l
 Install the latest Lodestone Core beta with
 
 ```bash
-lodestone_cli -v v0.5.0-beta.2
+lodestone_cli -v v0.5.0-beta.3
 ```
 
 and run it
@@ -47,13 +47,11 @@ Since the architecture of Lodestone Atom is quite complicated, let's start with 
 
 In the instance creation screen, paste in the following url for Atom: https://raw.githubusercontent.com/Lodestone-Team/lodestone-atom-lib/main/examples/basic.ts
 
-Then click "Load Instance", and click through the rest of the creation process, the setting fields don't matter
+Then click "Load Instance", and click through the rest of the creation process, the setting fields don't matter.
 
-You will notice that the instance won't show up in the instances list, this is because the Atom did not notify the frontend that it is created. We will cover how to do that in a later section.
+You should see a progress bar to indicate the instance is being created.
 
-After a refresh, the instance should show up in the list.
-
-Once you start it, it will put "Output" in the instance console every second.
+Once it's done, click on the instance power button and click "Start", it will then put "Output" in the instance console every second.
 
 You can also type in commands in the console, and it will respond with "Got command, {your command}".
 
@@ -124,6 +122,7 @@ Note that all `section_id`s should be unique, and all `setting_id`s should be un
             await new Promise(r => setTimeout(r, 100));
         }
 
+        // no need to call `progression_handler.complete()` since it's handled.
         return;
     }
 ```
@@ -134,7 +133,11 @@ The `setupValue` parameter contains the values that the user has configured in t
 
 The `path` parameter is the path to the instance directory, all of your files should be stored in this directory.
 
-Note that we also write the config to a file, so that we can restore it later.
+The `progression_handler` parameter is used to report progress to Lodestone, which will be displayed in the notification area and instance list.
+
+Usually you will have to call `complete()` on the progression handler, but the setup method is a special case, where Lodestone will automatically call `complete()` when the method returns. You can still call `complete()` early if you want to.
+
+We also write the config to a file, so that we can restore it later.
 
 ```ts
     public async restore(dotLodestoneConfig: Atom.DotLodestoneConfig, path: string): Promise<void> {
@@ -149,3 +152,40 @@ The `restore` method is called when the Atom is restored from file system by Lod
 
 Note the lack of state passed into the parameters, the implementation is responsible for restoring any state the Atom wishes to persist, this is why we wrote the config to file in the `setup` method.
 
+```ts
+    public async start(caused_by: Atom.CausedBy, block: boolean): Promise<void> {
+        console.log("start");
+        this.event_stream.emitStateChange("Running");
+        this._state = "Running";
+        (async () => {
+            while (this._state == "Running") {
+                await new Promise(r => setTimeout(r, 1000));
+                this.event_stream.emitConsoleOut("Output");
+            }
+        })();
+        return;
+    }
+```
+
+The `start` method is called when the instance is requested to start.
+
+The `caused_by` parameter is planned to be deprecated, so don't worry about it.
+
+The `block` parameter is used to indicate whether the method should block until the instance is started.
+
+If `block` is set to false, then this method should perform the bare minimum to check for valid states and start the instance, then return as soon as possible.
+
+If `block` is set to true, then the method should block until the instance is _fully_ started, and return only when the instance is ready to be used. This is useful to implement restart.
+
+```ts
+    public async stop(caused_by: Atom.CausedBy, block: boolean): Promise<void> {
+        console.log("stop");
+        this._state = "Stopped";
+        this.event_stream.emitStateChange("Stopped");
+        return;
+    }
+```
+
+The `stop` method is called when the instance is requested to stop.
+
+Just like the `start` method, the `block` parameter is used to indicate whether the method should block until the instance is fully stopped.
