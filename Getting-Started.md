@@ -4,6 +4,8 @@ We also have a [webapp](https://www.lodestone.cc/) for remote access.
 
 For any troubleshooting, see our [wiki](https://github.com/Lodestone-Team/dashboard/wiki).
 
+For developers, check out the [Setup guide for developers](#setup-guide-for-developers).
+
 # How to create a server
 
 After opening Lodestone, click on `Setup Lodestone Core`.
