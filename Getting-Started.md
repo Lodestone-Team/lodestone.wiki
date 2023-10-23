@@ -27,7 +27,7 @@ Congratulations, you have created your first server!
 # How to start a server
 
 In your dashboard, click the server you would like to start
-![setup lodestone](https://i.imgur.com/Bmkm9Hs.jpg)
+![setup lodestone](https://i.imgur.com/gQ4027g.jpg)
 
 Click the power button beside the server name on the left panel, and press `Start`.
 ![setup lodestone](https://i.imgur.com/1kp91WG.jpg)
