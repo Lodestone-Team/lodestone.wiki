@@ -12,7 +12,7 @@ After opening Lodestone, click on `Setup Lodestone Core`.
 ![setup lodestone](https://i.imgur.com/vwHJZv8.jpg)
 
 Select an existing core; press continue and complete the signup/login procedures.
-![setup lodestone](https://i.imgur.com/EaZCOVd.jpg)
+![setup lodestone](https://i.imgur.com/f0qNmyZ.jpg)
 
 In the dashboard, click on `New instance`.
 ![setup lodestone](https://i.imgur.com/EaZCOVd.jpg)
