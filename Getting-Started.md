@@ -7,7 +7,7 @@ For any troubleshooting, see our [wiki](https://github.com/Lodestone-Team/dashbo
 # How to create a server
 
 After opening Lodestone, click on `Setup Lodestone Core`.
-![setup lodestone][https://i.imgur.com/vwHJZv8.jpg]
+![setup lodestone](https://i.imgur.com/vwHJZv8.jpg)
 
 Select an existing core; press continue and complete the signup/login procedures.
 ![setup lodestone][https://i.imgur.com/EaZCOVd.jpg]
