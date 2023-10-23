@@ -10,13 +10,13 @@ After opening Lodestone, click on `Setup Lodestone Core`.
 ![setup lodestone](https://i.imgur.com/vwHJZv8.jpg)
 
 Select an existing core; press continue and complete the signup/login procedures.
-![setup lodestone][https://i.imgur.com/EaZCOVd.jpg]
+![setup lodestone](https://i.imgur.com/EaZCOVd.jpg)
 
 In the dashboard, click on `New instance`.
-![setup lodestone][https://i.imgur.com/EaZCOVd.jpg]
+![setup lodestone](https://i.imgur.com/EaZCOVd.jpg)
 
 Pick the instance you would like to use.
-![setup lodestone][https://i.imgur.com/eKUwKem.jpg]
+![setup lodestone](https://i.imgur.com/eKUwKem.jpg)
 
 Complete the configurations for the server.
 
@@ -25,9 +25,9 @@ Congratulations, you have created your first server!
 # How to start a server
 
 In your dashboard, click the server you would like to start
-![setup lodestone][https://i.imgur.com/Bmkm9Hs.jpg]
+![setup lodestone](https://i.imgur.com/Bmkm9Hs.jpg)
 
 Click the power button beside the server name on the left panel, and press `Start`.
-![setup lodestone][https://i.imgur.com/1kp91WG.jpg]
+![setup lodestone](https://i.imgur.com/1kp91WG.jpg)
 
 Congratulations, you have started your server!
