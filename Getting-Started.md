@@ -15,7 +15,7 @@ Select an existing core; press continue and complete the signup/login procedures
 ![setup lodestone](https://i.imgur.com/f0qNmyZ.jpg)
 
 In the dashboard, click on `New instance`.
-![setup lodestone](https://i.imgur.com/EaZCOVd.jpg)
+![setup lodestone](https://i.imgur.com/Bmkm9Hs.jpg)
 
 Pick the instance you would like to use.
 ![setup lodestone](https://i.imgur.com/eKUwKem.jpg)
