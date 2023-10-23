@@ -31,3 +31,5 @@ Click the power button beside the server name on the left panel, and press `Star
 ![setup lodestone](https://i.imgur.com/1kp91WG.jpg)
 
 Congratulations, you have started your server!
+
+# Setup Guide for Developers
