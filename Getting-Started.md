@@ -4,7 +4,7 @@ We also have a [webapp](https://www.lodestone.cc/) for remote access.
 
 For any troubleshooting, see our [wiki](https://github.com/Lodestone-Team/dashboard/wiki).
 
-For developers, check out the [Setup guide for developers](#setup-guide-for-developers).
+For developers, check out the [Setup guide for developers](https://github.com/Lodestone-Team/dashboard/wiki/Getting-Started-for-Developers).
 
 # How to create a server
 
@@ -33,7 +33,3 @@ Click the power button beside the server name on the left panel, and press `Star
 ![setup lodestone](https://i.imgur.com/1kp91WG.jpg)
 
 Congratulations, you have started your server!
-
-# Setup Guide for Developers
-
-Coming soon.
