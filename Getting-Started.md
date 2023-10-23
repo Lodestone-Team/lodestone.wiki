@@ -35,3 +35,5 @@ Click the power button beside the server name on the left panel, and press `Star
 Congratulations, you have started your server!
 
 # Setup Guide for Developers
+
+Coming soon.
