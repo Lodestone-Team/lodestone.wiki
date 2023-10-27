@@ -29,7 +29,7 @@ A brief breakdown of the code is given below. Previous knowledge of Rust and Res
 │        │  `InfoInstance` => completes the setup for the app, including initiating `AppState` and API `Routes` to expose
 │        └─ `TInstance` => generic trait that is a composition of multiple traits, implemented by the instances 
 └───`handlers` => defines the route handlers for Axum and communication with the frontend
-         └─ every file has one `Router` that applies endpoints and a method to that endpoint. 
-         └─ Every function also has an `AuthBearer` that authenticates that the user has enough permissions to complete an action.
+│        └─ every file has one `Router` that applies endpoints and a method to that endpoint. 
+│        └─ Every function also has an `AuthBearer` that authenticates that the user has enough permissions to complete an action.
 └───`auth` => code for users and authentication
 ```
