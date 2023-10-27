@@ -12,6 +12,7 @@ The `Core` is Lodestone's backend, written in Rust, where most of the server hos
 
 A brief breakdown of the code is given below. Previous knowledge of Rust and Rest APIs is necessary.
 
+```
 `core`
 │   `main.rs` => entry point to the backend, invokes `run` from `lib.rs`
 │   `lib.rs`    
