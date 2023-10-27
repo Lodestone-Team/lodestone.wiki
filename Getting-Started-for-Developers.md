@@ -3,12 +3,15 @@
 **Setting up frontend:**
 
 `cd dashboard`
+
 `npm i`
+
 `npm run dev`
 
 **Setting up backend:**
 
 `cd core`
+
 `cargo run`
 Open the running frontend, connect to a core, and select `create an account`. <need image>
 From your `cargo` terminal, copy and paste the `Setup key` generated and paste it in the app where it says `Setup key`. <need image>
