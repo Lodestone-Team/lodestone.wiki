@@ -1,5 +1,7 @@
 # Setup Guide
 
+After cloning this repo, make sure you are on the `dev` branch.
+
 **Setting up frontend:**
 
 `cd dashboard`
@@ -9,8 +11,6 @@
 `npm run dev`
 
 **Setting up backend:**
-
-First, make sure you are on the `dev` branch.
 
 `cd core`
 
