@@ -16,11 +16,13 @@ First, make sure you are on the `dev` branch.
 
 `cargo run`
 
-Open the running frontend, connect to a core, and select `create an account`.
+Open the running frontend, connect to a core and then continue.
 
+![setup lodestone](https://i.imgur.com/LZpvmyC.jpg)
 
+From your `cargo` terminal, copy and paste the `Setup key` generated and paste it in the app where it says `Setup key`.
 
-From your `cargo` terminal, copy and paste the `Setup key` generated and paste it in the app where it says `Setup key`. <need image>
+![setup lodestone](https://i.imgur.com/tt9jeos.jpg)
 
 # Codebase walkthrough
 
