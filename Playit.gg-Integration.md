@@ -14,14 +14,30 @@ For those that are self-hosting and building from source, the latest on `dev` br
 
 You should see the playit.gg button on the sidebar:
 
-<img width="311" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/4c6a2344-c482-4e78-ab9f-0ad9a11d6dad">
+<img width="1532" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/489859ac-c789-4378-9bca-3d32e3e1b2c7">
 
-Click on the button will prompt you to set up playit.gg
 
-<img width="650" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/8b3b1892-f8ac-4158-b91c-95df0cd701e0">
+Clicking on the button will prompt you to set up playit.gg
 
-<img width="627" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/ec128601-ca59-4f03-8514-f00dd0b03126">
+<img width="1532" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/375b6f75-739e-4698-bc62-4973cf30b158">
 
-<img width="1280" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/40fe0129-f47f-4415-953d-80f2fce9fce5">
 
-<img width="1288" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/7dd17cc1-52a1-42bd-81e9-3a310bf8b248">
+Click on `Generate Link`, and follow the link to setup on playit.gg's website.
+
+Make sure to login if you haven't, or create a new account (guest account works fine too)
+
+When prompted if you would like to add an new agent, click continue.
+
+<img width="1532" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/a72637af-8c64-4127-8daf-f43706a7811c">
+
+
+After some setting up from playit's side, you should be brought to playit's dashboard. 
+
+Create a new tunnel, make sure the port matches the server's port.
+
+<img width="1532" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/2ee1d110-c0b5-425f-a868-8f7421e4abda">
+
+
+Returning to Lodestone's dashboard, make sure to turn on playit.gg's tunnel, and you should see your newly created tunnel!
+
+<img width="1532" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/2f880d9a-545f-4ada-8675-148935c121f9">
