@@ -12,6 +12,11 @@ Make sure you are on Lodestone Core version `0.5.0-beta.4`, and using dashboard 
 
 For those that are self-hosting and building from source, the latest on `dev` branch will do.
 
+Make sure to enable playit.gg integration in the setting: 
+
+<img width="1647" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/d46a366c-4b4c-4cbc-b8ac-3d377c8e09c3">
+
+
 You should see the playit.gg button on the sidebar:
 
 <img width="1532" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/489859ac-c789-4378-9bca-3d32e3e1b2c7">
