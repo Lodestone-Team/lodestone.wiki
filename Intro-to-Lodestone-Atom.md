@@ -5,6 +5,8 @@
 - The documentation is not complete
 - Code may have unintended side effects
 
+⚠️ **WARNING**: No further development will be made on Lodestone Atom in favour of Docker Instance.
+
 Last updated for: v0.5.0-beta.3
 
 # Prerequisites
