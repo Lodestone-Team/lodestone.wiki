@@ -34,6 +34,7 @@ To remove a Docker Instance from Lodestone (not the actual container), use `di r
     - Start, stop, restart, and kill the container from the dashboard
 
 - **Limitations**:
+    - Only owner can add and manage Docker Instances
     - Volumes are read-only at the moment; you cannot modify files from the Lodestone dashboard
     - No console input
     - Clicking on the "Macros" page crashes the dashboard
