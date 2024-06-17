@@ -26,7 +26,7 @@ Macro = an executable
 
 Task = a process
 
-## A task can:
+A task can:
 - Be started and stopped at will
 - Access internal states of Lodestone, such as
     - The state of any instance
