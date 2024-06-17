@@ -5,7 +5,7 @@
 - The documentation is not complete
 - The macro system is not fully tested
 
-Last updated for: v0.5.0-beta.3
+Last updated for: v0.5.0
 
 # Prerequisites
 - Intermediate TypeScript knowledge (async/await, OOP, etc)
@@ -54,10 +54,10 @@ Note that this is not strictly necessary, but will provide you with a better dev
 2. Download [Lodestone CLI](https://github.com/Lodestone-Team/lodestone_cli).
 
 
-Install the latest version beta with 
+Install the latest version with 
 
 ```bash
-lodestone_cli -v v0.5.0-beta.3
+lodestone_cli -v v0.5.0
 ```
 
 ## Writing your first `prelaunch.ts`
@@ -116,9 +116,6 @@ import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lo
 import { lodestoneVersion } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/prelude.ts";
 import { MinecraftJavaInstance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
 
-if (lodestoneVersion() !== "0.5.0-beta.2") {
-    throw new Error("This macro requires lodestone version 0.5.0-beta.2");
-}
 
 const currentInstance = await MinecraftJavaInstance.current();
 
@@ -175,9 +172,6 @@ import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lo
 import { lodestoneVersion } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/prelude.ts";
 import { MinecraftJavaInstance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
 
-if (lodestoneVersion() !== "0.5.0-beta.2") {
-    throw new Error("This macro requires lodestone version 0.5.0-beta.2");
-}
 
 const currentInstance = await MinecraftJavaInstance.current();
 
@@ -213,9 +207,87 @@ We should see the instance starting up successfully now, and we should see a bac
 
 ![image](https://github.com/Lodestone-Team/lodestone/assets/47200772/6c7d8a62-e951-47cb-a0ed-bba6baa0fb84)
 
+## Writing a macro that can be started manually
+
+In the previous examples, our macros are executed in the prelaunch phase, which means that they are executed before the instance is started. 
+
+To write a macro that can be started manually, first locate or create the `macros` folder in the instance folder. Then, create a new folder with the name of your macro, and create a `index.ts` file in that folder.
+
+For this example, I will simply re-use the backup macro we wrote earlier.
+
+![alt text](images/image.png)
+
+
+Start the macro with the "Run Macro" button:
+
+![alt text](image.png)
+
+You can see and manage all running tasks with the "Running Tasks" bar.
+
+## Macro that takes in additional configurations
+
+Some macro may want additional configuration from the end user, in the backup macro's case, we may want to specify the backup interval and the backup folder.
+
+To do so, replace `index.ts` with the following:
+
+```ts
+import { format } from "https://deno.land/std@0.177.1/datetime/format.ts";
+import { copy } from "https://deno.land/std@0.191.0/fs/copy.ts";
+import { sleep } from "https://deno.land/x/sleep@v1.2.1/mod.ts";
+import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
+import { lodestoneVersion } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/prelude.ts";
+import { MinecraftJavaInstance } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/instance.ts";
+
+
+const currentInstance = await MinecraftJavaInstance.current();
+
+const eventStream = new EventStream(currentInstance.getUUID(), await currentInstance.name());
+
+// Lodestone will parse the configuration class and inject the configuration into the macro
+class LodestoneConfig {
+    // Where to store the backups relative to the instance path
+    backupFolderRelative: string = "backups";
+    // How long to wait between backups in seconds
+    delaySec: number = 3600;
+}
+
+// not technically necessary, but it's a good practice to appease the linter
+declare const config: LodestoneConfig;
+
+// make sure the config is injected properly
+console.log(config)
+
+const instancePath = await currentInstance.path();
+const backupFolder = `${instancePath}/${config.backupFolderRelative}`;
+EventStream.emitDetach();
+while (true) {
+    eventStream.emitConsoleOut("[Backup Macro] Backing up world...");
+    if (await currentInstance.state() == "Stopped") {
+        eventStream.emitConsoleOut("[Backup Macro] Instance stopped, exiting...");
+        break;
+    }
+
+    const now = new Date();
+    const now_str = format(now, "yy-MM-dd_HH");
+    try {
+        await copy(`${instancePath}/world`, `${backupFolder}/backup_${now_str}`);
+    } catch (e) {
+        console.log(e)
+    }
+
+    await sleep(config.delaySec);
+}
+```
+Now click on the "Edit Config" button, and a modal will pop up allowing you to edit the configuration.
+
+![alt text](images/image3.png)
+
+Running the macro again, you should see the macro printing out the configuration you set.
+
+
 ## React to events
 
-In the previous example, we manually polled the instance state to check if the instance is stopped. We can also react to events emitted by the instance.
+In the previous examples, we manually polled the instance state to check if the instance is stopped. We can also react to events emitted by the instance.
 
 ```ts
 import { EventStream } from "https://raw.githubusercontent.com/Lodestone-Team/lodestone-macro-lib/main/events.ts";
