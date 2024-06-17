@@ -220,7 +220,7 @@ For this example, I will simply re-use the backup macro we wrote earlier.
 
 Start the macro with the "Run Macro" button:
 
-![alt text](image.png)
+![alt text](images/image2.png)
 
 You can see and manage all running tasks with the "Running Tasks" bar.
 
