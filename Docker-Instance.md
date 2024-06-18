@@ -12,6 +12,8 @@ Make sure you are on Lodestone Core version v0.5.0 or later, and have Docker ins
 
 **Make sure Lodestone Core is running on the same machine as the Docker daemon.** i.e. not in a Docker container.
 
+Make sure to start the Docker daemon before running Lodestone Core.
+
 1. Create a new docker container, note down its name
 
 2. Go to Lodestone Core and input 
