@@ -1,5 +1,4 @@
-⚠️ **WARNING**: Docker Instance is **WIP** and is not ready for production use
-
+⚠️ **WARNING**: Docker Instance is **WIP**, expect bugs and broken features
 Last updated for: v0.5.0
 
 # What is Docker Instance?
