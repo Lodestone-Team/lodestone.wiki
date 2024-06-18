@@ -46,3 +46,7 @@ Create a new tunnel, make sure the port matches the server's port.
 Returning to Lodestone's dashboard, make sure to turn on playit.gg's tunnel, and you should see your newly created tunnel!
 
 <img width="1532" alt="image" src="https://github.com/Lodestone-Team/lodestone/assets/47200772/2f880d9a-545f-4ada-8675-148935c121f9">
+
+# Troubleshoot
+
+Try deleting `LODESONTE_PATH/playit.toml` and restart Lodestone Core.
