@@ -1,5 +1,5 @@
 With version 0.4.3, Docker is now supported for the backend of lodestone, prebuilt images are available at: `ghcr.io/lodestone-team/lodestone_core`.
-If any issues arise, please create an issue in the [lodestone_core repository](https://github.com/Lodestone-Team/lodestone_core).
+If any issues arise, please create an issue in [our repository](https://github.com/Lodestone-Team/lodestone).
 
 # Quick Start
 If you just want to use the Docker image, just use these commands
