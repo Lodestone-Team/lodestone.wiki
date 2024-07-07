@@ -12,7 +12,10 @@ If you see a string of text, that means the Core is reachable but our dashboard 
 
 OS:
 Lodestone Desktop, CLI or Docker Container:
+
 Self hosting the dashboard? (If you don't know what this means say no):
+
 Lodestone Version:
+
 Network setup (connecting to core on the same machine, same LAN, or externally):
 
