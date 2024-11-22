@@ -35,7 +35,7 @@ Click the power button beside the server name on the left panel, and press `Star
 Congratulations, you have started your server!
 
 # How to setup lodestone using docker
-⚠️ **WARNING**: [Docker instances](https://github.com/Lodestone-Team/lodestone/wiki/Docker-Instance) do not work while running within docker.
+⚠️ **WARNING**: [Docker instances](https://github.com/Lodestone-Team/lodestone/wiki/Docker-Instance) do not work while running lodestone within docker.
 
 First make sure docker is installed. If it's not you can check [here](https://docs.docker.com/engine/install) if your os is supported and how to install it.
 
